@@ -1,0 +1,96 @@
+# 本檔環境參數皆為本計畫原創設計值；尺度、鋼鐵分布、轉移門容量與商隊物流數字來源《F050 層面設計》v3 與《三層基礎設施總覽》（跨層接口為提案協調）。
+# 原著錨點只作背景參考（全塔最大商業都市、攻略組交易中樞），不抄原作台詞、不使用官方素材。無魔法：奇觀以市場、物流、聲學與鋼構機關解釋。非營利同人，CC BY-SA 4.0。
+# 轉移門位置 (0,-55) 為本計畫原創設計，canon-uncertified（原作無認證）。
+floor: 50
+zone_id: floor-050-algade
+zone_name: 商業大都會阿爾格特
+name_zh: 商業大都會阿爾格特
+name_en: Algade
+status: draft
+floor_keeper: tony54812026
+canon_anchor: true
+diameter_km: 5.1
+recommended_level: "66-70"
+biome: 商業大都會／貨運平原／素材採集丘陵／農耕補給帶／河谷水運／舊倉儲地下群
+ai_assisted: true
+ai_role: 佈局量化與撰寫協助
+human_curator: "@tony54812026"
+physics:
+  gravity_m_s2: 9.8
+  pressure_kpa: 101.3
+  air_density_kg_m3: 1.2
+  walk_speed_m_s: 1.4 # 84 m/分，全線統一基準
+  run_speed_m_s: 6.0
+climate: # 本計畫原創設計值，v0.2 校正
+  temperature_c: {day: 22, dusk: 18, night: 13}
+  humidity_pct: 55
+  wind_m_s: 2.5
+  weather_probability: {clear: 0.55, cloudy: 0.25, rain: 0.15, fog_morning: 0.05}
+lighting:
+  sky_dome_height_m: 120 # 層高淨空約 120 m（層面設計 v3）
+  color_temperature_k: {day: 5600, dusk: 3200, night_lamp: 2700} # 原創設計值
+  steel_visibility_weighted_pct: 34.9 # ≈35%，Act V 設定值；面積加權 7.139/20.43
+  steel_note: 鋼鐵集中倉儲、貨運軌道、棧橋與護欄；市中心被建築遮蔽，倉儲保險區城內子區約45%高於主城均值20%
+  steel_by_zone_pct: {main_city: 20, freight_plain_roads: 35, gathering_hills: 25, farming_supply: 20, old_warehouse_labyrinth: 60, river_valley: 25, caravan_stations: 40, edge_transition: 45, guardrail_band: 85}
+geography:
+  diameter_m: 5100
+  area_km2: 20.43
+  guardrail_band: {width_m: 100, area_km2: 1.57}
+  usable_land_km2: 18.86
+  usable_radius_m: 2450
+  city_diameter_m: 1400
+  city_area_km2: 1.54
+  city_wall_radius_m: 700
+  city_wall_thickness_m: 6
+  city_net_radius_m: 694
+  market_bell_tower: {position: [0, 95], height_m: 58}
+  plaza_m: [180, 140]
+  teleport_gate: {position: [0, -55], canon_status: canon-uncertified-original, channels: 8, persons_per_min_per_channel: 12, throughput_persons_per_hour: 5760}
+  block_module_m: {depth: 44, alley: 6, frontage: 60, side_street: 12}
+  street_width_m: {main: 14, secondary: 8}
+  freight_ring_radius_m: 950
+  caravan_station_radius_m: 820
+  poi_max_spacing_m: 600
+  zones_km2: {main_city: 1.54, freight_plain_roads: 4.20, gathering_hills: 4.60, farming_supply: 3.40, old_warehouse_labyrinth: 0.90, river_valley: 1.10, caravan_stations: 0.45, edge_transition: 2.67, guardrail_band: 1.57}
+facilities: # 中心座標/尺寸/距廣場，來源層面設計 v3
+  - {name: 公開市場, center: [-30, -270], size_m: [380, 200], distance_from_plaza_m: 272}
+  - {name: 鑑定行街, center: [-340, 130], size_m: [280, 150], distance_from_plaza_m: 364}
+  - {name: 商會仲裁/信用登記, center: [270, 180], size_m: [230, 150], distance_from_plaza_m: 324}
+  - {name: 情報酒館街, center: [-370, -300], size_m: [260, 170], distance_from_plaza_m: 476}
+  - {name: 倉儲保險區, center: [385, -240], size_m: [300, 230], distance_from_plaza_m: 454}
+  - {name: 鍛冶/修理街, center: [300, 420], size_m: [300, 170], distance_from_plaza_m: 516}
+  - {name: 旅店街, center: [-260, 420], size_m: [340, 170], distance_from_plaza_m: 494}
+  - {name: 前線補給倉, center: [515, 60], size_m: [210, 270], distance_from_plaza_m: 518}
+  - {name: 黑市邊緣地帶, center: [-520, -80], size_m: [180, 220], distance_from_plaza_m: 526}
+routes:
+  main_quest_unpriced_intel: {segments_m: [340, 535, 660, 380, 535], total_m: 2450, walk_min: 29.2, save_points: 分段存檔}
+  daily_single_trip_max_m: 672 # 同區或相鄰區，8 分
+  strategy_route: {plaza_to_north_gate_m: 700, north_gate_to_labyrinth_entrance_m: 680, labyrinth_entrance: [350, 1250], corridor_m: 1600, checkpoint_m: 800, retry_max_m: 150}
+logistics: # 雲帆商隊跨層接口為提案協調，待長線維護者協調後定案
+  caravan: {cart_capacity_kg: 800, carts_per_convoy: 6, kg_per_trip: 4800, trips_per_day: 2, kg_per_day: 9600, status: proposal-coordination}
+  freight_via_teleport_gate: false # 貨運不走轉移門走商隊（提案）
+boss_arena:
+  diameter_m: 85
+  area_m2: 5675
+  body_radius_m: 11
+  standing_ring_m: [11, 42.5]
+  containers: {total: 30, inner_ring: 12, inner_radius_m: 17, outer_ring: 18, outer_radius_m: 32}
+  shade_band_m: [3, 3.5]
+  capacity_persons: 105
+  capacity_after_3_destroyed: 94.5
+  raid_size_design: 42
+  required_capacity_persons: 63 # raid 42 x 1.5
+  warning_window_s: 3.0
+  lethal_windup_min_s: 0.8
+  worst_case_reach_s: 1.72
+  switch_core_radius_m: 14
+  switch_exposure_s: [2, 3]
+  switch_reach_s: 1.11
+  rescue_window_s: 10
+sensory_details:
+  friction: {stone_paving: 0.65, rail_steel_strip: 0.5, dirt_road: 0.55, grass: 0.45} # 原創設計值
+  scents: [{source: 市場香料與食物, intensity: 0.7}, {source: 金屬與鍛冶, intensity: 0.5}, {source: 倉儲木料與油料, intensity: 0.4}] # 原創設計值
+  surfaces: {city: 石板與軌道鋼條, market: 石板, outside_gates: 貨運軌道與土路}
+  soundscape: [{layer: 市場人聲, radius_m: 150}, {layer: 貨車軌道節奏, radius_m: 300}, {layer: 市場鐘樓鐘聲, radius_m: 900}, {layer: 倉儲鋼構回聲, radius_m: 80}] # 半徑為原創設計值，v0.2 校正
+  accessibility: 聲音配方向性視覺提示；價格品質與判讀訊號形狀圖示文字三通道，不只靠顏色；閃爍設上限並提供輔助選項
+pending_ruling: 三層基礎設施總覽§5的F050數字（市場(0,-260)420x220、主線2620m/31.2分、Boss容量84人等）與層面設計v3不一致，總覽§2轉移門表述(0,0)與v3門體(0,-55)亦待同步；本檔以v3為準，待裁示後同步
